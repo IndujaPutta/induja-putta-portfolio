@@ -2,7 +2,7 @@
 
 Single-page Data Analyst portfolio showcasing analytical skills, machine learning projects, internship experience, and direct contact.
 
-**Live site:** https://YOUR-SITE-URL/
+**Live site:** https://induja-putta-portfolio.vercel.app/
 
 ## Tech Stack
 

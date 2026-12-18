@@ -74,7 +74,7 @@ export default function About() {
                 />
                 <img
                   src={stackImage}
-                  alt={personalInfo.name}
+                  alt="Induja Putta — Data Analyst, TAP Academy student"
                   className="min-h-0 w-full flex-1 rounded-xl object-cover object-top"
                 />
               </div>

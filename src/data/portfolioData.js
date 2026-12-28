@@ -25,7 +25,7 @@ export const personalInfo = {
   },
   summary:
     "Computer Science – Data Science graduate with hands-on training in Data Analytics, including Python, SQL, Excel, Statistics, and Power BI. Interested in exploring datasets, identifying patterns, and transforming data into meaningful insights to support data-driven decision-making.",
-  resumeUrl: "https://drive.google.com/file/d/1teS7cWUAEXdkO-nf6pZh9S_5uq449Rnm/view?usp=sharing",
+  resumeUrl: "/Induja_Putta_Resume.pdf",
 };
 
 // TAP Academy — the academy you trained with. Used in the footer credit.
@@ -52,7 +52,7 @@ export const heroContent = {
   },
   ctaResume: {
     text: "Download Resume",
-    href: "https://drive.google.com/file/d/1teS7cWUAEXdkO-nf6pZh9S_5uq449Rnm/view?usp=sharing",
+    href: "/Induja_Putta_Resume.pdf",
   },
 };
 

@@ -125,10 +125,12 @@ export default function Hero() {
 
           <h1
             data-aos="fade-up"
-            className="text-3xl font-bold leading-tight text-white md:text-5xl"
+            className="text-3xl font-bold tracking-tight text-white md:text-5xl"
           >
             {heroContent.greeting}, <br />
-            <span className="text-black">{heroContent.titleHighlight}</span>
+            <span className="text-transparent [-webkit-text-stroke:1.5px_white]">
+              {heroContent.titleHighlight}
+            </span>
           </h1>
 
           <p

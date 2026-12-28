@@ -7,6 +7,10 @@ import restaurantExecImg from "../assets/projects/restaurant-dashboard/executive
 import restaurantProfitImg from "../assets/projects/restaurant-dashboard/profitability-investigation.jpg";
 import restaurantMenuImg from "../assets/projects/restaurant-dashboard/menu-operations.jpg";
 import restaurantInsightsImg from "../assets/projects/restaurant-dashboard/insights-recommendations.jpg";
+import hrOverviewImg from "../assets/projects/hr-dashboard/hr-workforce-overview.png";
+import hrSalaryImg from "../assets/projects/hr-dashboard/salary-experience.png";
+import hrDeptImg from "../assets/projects/hr-dashboard/department-experience.png";
+import hrInsightsImg from "../assets/projects/hr-dashboard/insights-recommendations.jpg";
 
 export const personalInfo = {
   name: "Induja Putta",
@@ -161,19 +165,8 @@ export const softSkillsList = [
 
 export const projects = [
   {
-    id: "brain-tumor-classification",
-    number: "01",
-    badge: "🚀 Flagship Project", // use null for no badge
-    title: "Brain Tumor Classification",
-    description:
-      "Classifies brain MRI images to detect tumor categories using deep learning and machine learning models.",
-    techTags: ["Python", "CNN", "SVM", "Machine Learning"],
-    links: { github: "", demo: "" }, // demo "" shows "Demo Coming Soon"
-    isFlagship: true,
-  },
-  {
     id: "restaurant-analytics-dashboard",
-    number: "02",
+    number: "01",
     badge: "📊 Power BI Dashboard",
     title: "Restaurant Analytics Dashboard – Power BI",
     description:
@@ -192,6 +185,32 @@ export const projects = [
       { src: restaurantProfitImg, label: "02 - Profitability Investigation" },
       { src: restaurantMenuImg, label: "03 - Menu & Operations" },
       { src: restaurantInsightsImg, label: "04 - Insights & Recommendations" },
+    ],
+    links: { github: "", demo: "" },
+    isFlagship: true,
+  },
+  {
+    id: "hr-workforce-salary-analytics",
+    number: "02",
+    badge: "📊 HR Analytics Dashboard",
+    title: "HR Workforce & Salary Analytics",
+    description:
+      "Cleaned and analyzed 200 employee records (198 with salary data after duplicate removal) across 4 departments (Sales, Tech, HR, Marketing) and 4 cities using Python, Pandas, SQL, and Power BI. Computed average salary (₹95.83K), median salary (₹68.84K), outlier-adjusted average salary (₹69.92K excluding a ₹52L outlier), average experience (7.80 years), and average rating (2.46).",
+    techTags: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Excel",
+      "Power Query",
+      "Power BI",
+      "SQL",
+    ],
+    screenshots: [
+      { src: hrOverviewImg, label: "01 - HR Workforce Overview" },
+      { src: hrSalaryImg, label: "02 - Salary & Experience" },
+      { src: hrDeptImg, label: "03 - Department & Experience" },
+      { src: hrInsightsImg, label: "04 - Insights & Recommendations" },
     ],
     links: { github: "", demo: "" },
     isFlagship: false,

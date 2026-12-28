@@ -212,7 +212,7 @@ export default function Projects() {
             Work that speaks for itself
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60 md:text-base">
-            Applied machine learning and data analytics projects turning complex datasets into clear outcomes.
+            Data analytics and interactive Power BI projects turning raw datasets into actionable business insights.
           </p>
         </div>
 

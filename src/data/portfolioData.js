@@ -44,7 +44,7 @@ export const heroContent = {
   greeting: "Hi, I'm Induja Putta",
   titleHighlight: "Data Analyst",
   subtitle:
-    "Computer Science – Data Science graduate turning datasets into actionable insights with Python, SQL, Excel, Statistics, and Power BI.",
+    "Data Science Graduate skilled in Python, SQL, Excel, Power BI, Tableau, and Statistics with the ability to analyze data and generate meaningful insights.",
   ctaPrimary: { text: "View My Work", href: "#projects" },
   ctaSecondary: {
     text: "Contact Me",
@@ -97,7 +97,7 @@ export const technicalSkills = {
   categories: [
     {
       title: "Programming",
-      skills: [{ name: "Python" }, { name: "SQL" }],
+      skills: [{ name: "Python" }],
     },
     {
       title: "Data Analytics & Libraries",
@@ -111,7 +111,7 @@ export const technicalSkills = {
     },
     {
       title: "Databases",
-      skills: [{ name: "MySQL" }],
+      skills: [{ name: "SQL" }, { name: "MySQL" }],
     },
     {
       title: "Tools",

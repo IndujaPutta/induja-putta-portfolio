@@ -3,6 +3,11 @@
 // This one file controls ALL the text and links on the website.
 // ============================================================
 
+import restaurantExecImg from "../assets/projects/restaurant-dashboard/executive-overview.png";
+import restaurantProfitImg from "../assets/projects/restaurant-dashboard/profitability-investigation.jpg";
+import restaurantMenuImg from "../assets/projects/restaurant-dashboard/menu-operations.jpg";
+import restaurantInsightsImg from "../assets/projects/restaurant-dashboard/insights-recommendations.jpg";
+
 export const personalInfo = {
   name: "Induja Putta",
   firstName: "Induja Putta",
@@ -165,6 +170,32 @@ export const projects = [
     techTags: ["Python", "CNN", "SVM", "Machine Learning"],
     links: { github: "", demo: "" }, // demo "" shows "Demo Coming Soon"
     isFlagship: true,
+  },
+  {
+    id: "restaurant-analytics-dashboard",
+    number: "02",
+    badge: "📊 Power BI Dashboard",
+    title: "Restaurant Analytics Dashboard – Power BI",
+    description:
+      "Cleaned and transformed 500+ restaurant records and created 18 DAX measures across 18 months of sales data to track revenue, orders, AOV, profit margins, high-performing categories, and ordering channels.",
+    techTags: [
+      "Power BI",
+      "Power Query",
+      "DAX",
+      "Excel",
+      "CSV",
+      "Data Cleaning",
+      "Data Modeling",
+      "Data Visualization",
+    ],
+    screenshots: [
+      { src: restaurantExecImg, label: "01 - Executive Overview" },
+      { src: restaurantProfitImg, label: "02 - Profitability Investigation" },
+      { src: restaurantMenuImg, label: "03 - Menu & Operations" },
+      { src: restaurantInsightsImg, label: "04 - Insights & Recommendations" },
+    ],
+    links: { github: "", demo: "" },
+    isFlagship: false,
   },
 ];
 

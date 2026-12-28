@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { projects, socialLinks } from "../data/portfolioData";
 
 // Inline GitHub SVG icon
@@ -35,8 +36,8 @@ function ExternalLinkIcon({ className = "h-4 w-4" }) {
   );
 }
 
-// Individual project card with 1px gradient border and flagship highlight
-function ProjectCard({ project, aosDelay }) {
+// Individual project card with 1px gradient border, flagship highlight, and optional dashboard previews
+function ProjectCard({ project, aosDelay, onSelectScreenshot }) {
   const hasDemo =
     typeof project.links?.demo === "string" && project.links.demo.trim() !== "";
 
@@ -121,13 +122,81 @@ function ProjectCard({ project, aosDelay }) {
             )}
           </div>
         </div>
+
+        {/* Optional interactive dashboard / project screenshots strip */}
+        {project.screenshots?.length > 0 && (
+          <div className="mt-7 border-t border-white/10 pt-6">
+            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/50">
+              Dashboard Views (Click to Expand)
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {project.screenshots.map((shot, idx) => (
+                <button
+                  key={shot.label}
+                  type="button"
+                  onClick={() =>
+                    onSelectScreenshot({
+                      title: project.title,
+                      screenshots: project.screenshots,
+                      index: idx,
+                    })
+                  }
+                  className="group overflow-hidden rounded-xl border border-white/10 bg-black/50 text-left transition hover:border-red-500/60"
+                >
+                  <div className="aspect-video overflow-hidden bg-black">
+                    <img
+                      src={shot.src}
+                      alt={`${project.title} — ${shot.label}`}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="truncate px-2.5 py-2 text-[11px] font-semibold text-white/75 group-hover:text-white">
+                    {shot.label}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </article>
     </div>
   );
 }
 
-// Featured Projects section with faint grid background
+// Featured Projects section with faint grid background and screenshot preview modal
 export default function Projects() {
+  const [preview, setPreview] = useState(null);
+
+  useEffect(() => {
+    if (!preview) return;
+    const handleKey = (e) => {
+      if (e.key === "Escape") {
+        setPreview(null);
+      } else if (e.key === "ArrowRight") {
+        setPreview((prev) =>
+          prev
+            ? { ...prev, index: (prev.index + 1) % prev.screenshots.length }
+            : null
+        );
+      } else if (e.key === "ArrowLeft") {
+        setPreview((prev) =>
+          prev
+            ? {
+                ...prev,
+                index:
+                  (prev.index - 1 + prev.screenshots.length) %
+                  prev.screenshots.length,
+              }
+            : null
+        );
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [preview]);
+
+  const currentShot = preview ? preview.screenshots[preview.index] : null;
+
   return (
     <section
       id="projects"
@@ -154,6 +223,7 @@ export default function Projects() {
               key={project.id}
               project={project}
               aosDelay={(index + 1) * 100}
+              onSelectScreenshot={setPreview}
             />
           ))}
         </div>
@@ -174,6 +244,84 @@ export default function Projects() {
           </div>
         )}
       </div>
+
+      {/* Lightbox modal for inspecting dashboard screenshots */}
+      {preview && currentShot && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${preview.title} — ${currentShot.label}`}
+          onClick={() => setPreview(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-5xl rounded-2xl border border-white/15 bg-[#111111] p-4 shadow-2xl sm:p-6"
+          >
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#ff2a2a]">
+                  {preview.title}
+                </p>
+                <h3 className="text-base font-bold text-white sm:text-lg">
+                  {currentShot.label}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close preview"
+                onClick={() => setPreview(null)}
+                className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-bold text-white transition hover:border-[#ff2a2a] hover:bg-[#ff2a2a]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
+              <img
+                src={currentShot.src}
+                alt={`${preview.title} — ${currentShot.label}`}
+                className="max-h-[72vh] w-full object-contain"
+              />
+            </div>
+
+            {preview.screenshots.length > 1 && (
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPreview((prev) => ({
+                      ...prev,
+                      index:
+                        (prev.index - 1 + prev.screenshots.length) %
+                        prev.screenshots.length,
+                    }))
+                  }
+                  className="rounded-full border border-white/20 px-4 py-1.5 text-xs font-bold text-white transition hover:border-[#ff2a2a]"
+                >
+                  ← Previous
+                </button>
+                <span className="text-xs font-medium text-white/60">
+                  {preview.index + 1} / {preview.screenshots.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPreview((prev) => ({
+                      ...prev,
+                      index: (prev.index + 1) % prev.screenshots.length,
+                    }))
+                  }
+                  className="rounded-full border border-white/20 px-4 py-1.5 text-xs font-bold text-white transition hover:border-[#ff2a2a]"
+                >
+                  Next →
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

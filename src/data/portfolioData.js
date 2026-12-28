@@ -3,7 +3,7 @@
 // This one file controls ALL the text and links on the website.
 // ============================================================
 
-import restaurantExecImg from "../assets/projects/restaurant-dashboard/executive-overview.png";
+import restaurantExecImg from "../assets/projects/restaurant-dashboard/executive-overview.jpg";
 import restaurantProfitImg from "../assets/projects/restaurant-dashboard/profitability-investigation.jpg";
 import restaurantMenuImg from "../assets/projects/restaurant-dashboard/menu-operations.jpg";
 import restaurantInsightsImg from "../assets/projects/restaurant-dashboard/insights-recommendations.jpg";
@@ -177,13 +177,12 @@ export const projects = [
     badge: "📊 Power BI Dashboard",
     title: "Restaurant Analytics Dashboard – Power BI",
     description:
-      "Cleaned and transformed 500+ restaurant records and created 18 DAX measures across 18 months of sales data to track revenue, orders, AOV, profit margins, high-performing categories, and ordering channels.",
+      "Analyzed 1,490 restaurant orders across 18 months (Jan 2025 – Jun 2026) in Power BI, tracking ₹4,63,786 net revenue, ₹3,72,782 variable cost, ₹91,005 contribution profit, 20% contribution margin, and ₹360.69 average order value across Dine-in, Direct, Swiggy, and Zomato channels, along with item-level profitability, delivery times, ratings (4.08 avg), and order status distribution.",
     techTags: [
       "Power BI",
       "Power Query",
       "DAX",
       "Excel",
-      "CSV",
       "Data Cleaning",
       "Data Modeling",
       "Data Visualization",

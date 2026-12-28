@@ -167,7 +167,7 @@ export const projects = [
   {
     id: "restaurant-analytics-dashboard",
     number: "01",
-    badge: "📊 Power BI Dashboard",
+    badge: "📊 Restaurant Dashboard",
     title: "Restaurant Analytics Dashboard – Power BI",
     description:
       "Analyzed 1,490 restaurant orders across 18 months (Jan 2025 – Jun 2026) in Power BI, tracking ₹4,63,786 net revenue, ₹3,72,782 variable cost, ₹91,005 contribution profit, 20% contribution margin, and ₹360.69 average order value across Dine-in, Direct, Swiggy, and Zomato channels, along with item-level profitability, delivery times, ratings (4.08 avg), and order status distribution.",
